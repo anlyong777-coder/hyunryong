@@ -234,6 +234,21 @@ html{overflow-x:clip}
 }
 .hz-mock .hd2 .exb{display:inline-block;background:#D99A24;color:#2D2D2D;font-weight:900;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-right:8px;letter-spacing:.5px}
 .hz-ex{display:inline-block;background:#f3ead6;color:#7a5a10;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+/* mobile hero fix 2026-12-18: 고정 헤더(공지 띠 포함) 아래로 글자 배치, 짧은 화면에서 잘림 방지 */
+@media (max-width:640px){
+  .hero{height:auto;min-height:0;max-height:none;display:grid}
+  .hero .slide{position:relative;inset:auto;grid-area:1/1}
+  .hero .hero-ctrl,.hero .badge-ci{position:absolute}
+  .hero .slide>img{position:absolute;inset:0;height:100%}
+  .hero .txt{position:relative;top:auto;transform:none;padding:164px 0 214px}
+  .hero .slide .txt>.wrap{padding-left:22px;padding-right:34px}
+  .hero h2{font-size:32px;margin-bottom:18px}
+  .hero .btns{margin-top:28px}
+  .hero-ctrl{bottom:124px}
+}
+@media (max-width:360px){
+  .hero h2{font-size:30px}
+}
 </style>
 </head>
 <body>
