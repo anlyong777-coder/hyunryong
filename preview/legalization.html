@@ -556,6 +556,16 @@ html{overflow-x:clip}
   .ap-contact a{font-size:24px}
   .hz-res .acts .ck-apply{width:100%}
 }
+
+/* 관리 건물 100+ 신뢰 표시 (2026-12-18 대표님 확인) */
+.hz-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;word-break:keep-all}
+.hz-trust b{display:inline-block;background:#2D2D2D;color:#F2C15B;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.hz-trust span{font-size:14.5px;font-weight:700;color:#444}
+.hz-trust-c{justify-content:center;margin:0 0 26px}
+.hz-trust-100{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;word-break:keep-all}
+.hz-trust-100 b{display:inline-block;background:#2D2D2D;color:#F2C15B;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.hz-trust-100 span{font-size:14.5px;font-weight:700;color:inherit}
+.hz-ab-vs .hz-trust-100{margin-top:14px}
 </style>
 </head>
 <body>
@@ -618,6 +628,7 @@ html{overflow-x:clip}
       <a class="btn btn-red" href="#check">무료 예상 비용 받아보기</a>
       <a class="btn btn-o" href="tel:16003161">전화 1600-3161</a>
     </div>
+    <p class="hz-trust"><b>관리 중인 건물 100+</b><span>현룡은 현재 100곳 이상의 건물을 관리하고 있습니다.</span></p>
     <p class="hz-region"><b>상담 지역:</b> 서울 노원·도봉, 경기 의정부 및 수도권 북부</p>
     <p class="lg-note">※ 가능 여부·기간·비용은 건축사 검토·심의·관할청 기준에 따라 달라질 수 있습니다.</p>
   </div>
@@ -742,6 +753,7 @@ html{overflow-x:clip}
 
 <section class="hz-vstack" id="value-stack"><div class="wrap">
   <div class="tit center rv"><span class="en">Hyunryong Value Stack</span><h2>가격만 비교하지 마세요.<br><em>함께 받는 것</em>까지 비교하세요</h2><p>건축사는 양성화만 해결합니다. 현룡은 건물 전체를 함께 챙깁니다.</p></div>
+  <p class="hz-trust hz-trust-c rv"><b>관리 중인 건물 100+</b><span>현룡은 현재 100곳 이상의 건물을 관리하고 있습니다.</span></p>
   <div class="vs-compare rv">
     <div class="vs-a"><small>건축사사무소</small><strong>양성화 설계·신고 업무를 해결합니다.</strong></div>
     <div class="vs-b"><small>현룡</small><strong>견적 비교부터 <em>사후 관리·법무·세무·매각</em>까지 건물 전체를 함께 챙깁니다.</strong></div>
@@ -1300,5 +1312,30 @@ var KAKAO_URL = "";
 })();
 </script>
 
+<script>
+/* #앵커로 들어올 때 위치 보정: 처음 불러올 때 부드러운 스크롤 도중 위쪽 내용 높이가 바뀌면
+   좁은 화면(360px 등)에서 대상 섹션이 상단 고정 메뉴에 가려지는 문제를 막습니다.
+   불러온 뒤 스크롤이 끝나면 대상 위치를 한 번 다시 맞추고, 방문자가 직접 움직였으면 건드리지 않습니다. */
+(function(){
+  var user=false;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){user=true;},{passive:true});});
+  function fix(){
+    if(user) return;
+    var id=''; try{ id=decodeURIComponent((location.hash||'').slice(1)); }catch(e){ id=(location.hash||'').slice(1); }
+    if(!id) return;
+    var el=document.getElementById(id);
+    if(!el) return;
+    var m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+    var want=el.getBoundingClientRect().top-m;
+    if(Math.abs(want)<3) return;
+    var sb=document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior='auto';
+    window.scrollTo(0, window.scrollY+want);
+    document.documentElement.style.scrollBehavior=sb;
+  }
+  function start(){ setTimeout(fix,1500); setTimeout(fix,2600); }
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
+})();
+</script>
 </body>
 </html>
