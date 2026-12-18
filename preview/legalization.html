@@ -566,6 +566,16 @@ html{overflow-x:clip}
 .hz-trust-100 b{display:inline-block;background:#2D2D2D;color:#F2C15B;font-size:14px;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap}
 .hz-trust-100 span{font-size:14.5px;font-weight:700;color:inherit}
 .hz-ab-vs .hz-trust-100{margin-top:14px}
+
+/* 아일육 회원 추천 할인 코드 (2026-12-18) */
+.hz-ref{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0;padding:12px 14px;border:2px solid #D9A33A;border-radius:12px;background:#fff8e8;word-break:keep-all}
+.hz-ref[hidden]{display:none!important}
+.hz-ref .hz-ref-t{margin:0;flex:1 1 240px;font-size:14.5px;line-height:1.55;font-weight:700;color:#333}
+.hz-ref .hz-ref-t b{display:inline-block;padding:1px 8px;border-radius:6px;background:#2D2D2D;color:#F2C15B;font-weight:900;letter-spacing:.5px}
+.hz-ref .hz-ref-t a{color:#9E1B1E;font-weight:900;text-decoration:none}
+.hz-ref-copy{flex:0 0 auto;border:1px solid #2D2D2D;background:#fff;color:#2D2D2D;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.hz-ref-apply{max-width:640px;margin:0 auto 22px}
+.ap-ref-note{margin:7px 0 0;font-size:12.5px;line-height:1.55;color:#666;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -630,6 +640,7 @@ html{overflow-x:clip}
     </div>
     <p class="hz-trust"><b>관리 중인 건물 100+</b><span>현룡은 현재 100곳 이상의 건물을 관리하고 있습니다.</span></p>
     <p class="hz-region"><b>상담 지역:</b> 서울 노원·도봉, 경기 의정부 및 수도권 북부</p>
+    <div class="hz-ref" data-ref-badge hidden><p class="hz-ref-t">추천 할인 코드 <b data-ref-code></b> 적용 중 · 사전 견적 안내 시 5% 우대(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 코드를 말씀해 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>코드 복사</button></div>
     <p class="lg-note">※ 가능 여부·기간·비용은 건축사 검토·심의·관할청 기준에 따라 달라질 수 있습니다.</p>
   </div>
   <div class="hz-report rv d1" aria-label="현룡 견적 비교 리포트 예시">
@@ -783,6 +794,7 @@ html{overflow-x:clip}
 
 <section class="sec hz-apply" id="apply" style="scroll-margin-top:150px"><div class="wrap">
   <div class="tit center rv"><span class="en">Free Check Request</span><h2>연락처와 주소만 남겨 주세요.<br><em>무료 사전검토</em>를 신청하실 수 있습니다</h2><p>입력하신 내용은 문자 본문으로 정리됩니다. 내용을 확인한 뒤 보내 주시면 현룡이 확인 후 연락드립니다.</p></div>
+  <div class="hz-ref hz-ref-apply" data-ref-badge hidden><p class="hz-ref-t">추천 할인 코드 <b data-ref-code></b> 적용 중 · 사전 견적 안내 시 5% 우대(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 코드를 말씀해 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>코드 복사</button></div>
   <form class="ap-form rv" id="apForm" novalidate>
     <div class="ap-row">
       <label for="apPhone">연락처 <b>필수</b></label>
@@ -796,9 +808,14 @@ html{overflow-x:clip}
       <label for="apPart">위반 부분 <span>선택</span></label>
       <input type="text" id="apPart" name="part" placeholder="예: 베란다·옥탑">
     </div>
+    <div class="ap-row ap-ref">
+      <label for="apply-ref">추천 할인 코드 <span>선택</span></label>
+      <input type="text" id="apply-ref" name="ref" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: I6-01">
+      <p class="ap-ref-note">추천 코드 입력 시 사전 견적 안내에 5% 우대 혜택을 반영해 드립니다. (현룡 진행 기준 · 타 혜택 중복 불가)</p>
+    </div>
     <div class="ap-agree">
       <label><input type="checkbox" id="apAgree" required> <span>개인정보 수집·이용에 동의합니다. <b>필수</b></span></label>
-      <p>수집 항목: 연락처, 건물 주소, 위반 부분 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
+      <p>수집 항목: 연락처, 건물 주소, 위반 부분, 추천 할인 코드 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
     </div>
     <p class="ap-err" id="apErr" role="alert" hidden></p>
     <button type="submit" class="ap-submit">무료 사전검토 신청하기</button>
@@ -1158,7 +1175,8 @@ var KAKAO_URL = "";
   }
   var FROM=getFrom();
   window.HR_FROM=FROM;
-  function inflow(){ return '[유입: '+FROM+']'; }
+  function curRef(){ return (typeof window.HR_REF==='string') ? window.HR_REF : ''; }
+  function inflow(){ var r=curRef(); return '[유입: '+FROM+(r?' / 추천코드: '+r:'')+']'; }
   function isIOS(){ return /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent); }
   function isMobile(){ return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && window.innerWidth<=1024); }
   function smsHref(body){ return 'sms:'+SMS_NUM+(body ? (isIOS()?'&':'?')+'body='+encodeURIComponent(body) : ''); }
@@ -1236,16 +1254,21 @@ var KAKAO_URL = "";
 
   /* 셀프 체크 결과: 유입 표기 + 신청 버튼 */
   var lastMemo='';
+  window.hrRefRefreshSms=function(){ fillSms(); patchResult(); };
   function patchResult(){
     var memoEl=document.getElementById('hzMemo');
     var box=document.getElementById('hzIn');
     if(!memoEl||!box) return;
     var txt=memoEl.textContent||'';
-    if(txt.indexOf('[유입:')!==0){ txt=inflow()+'\n'+txt; memoEl.textContent=txt; }
+    if(txt){
+      var rest=txt.replace(/^\[유입:[^\]]*\]\n?/,'');
+      txt=inflow()+'\n'+rest;
+      if(memoEl.textContent!==txt) memoEl.textContent=txt;
+    }
     lastMemo=txt;
     try{ sessionStorage.setItem('hr_legal_check',txt); }catch(e){}
     var c2=box.querySelector('a.c2');
-    if(c2){ c2.setAttribute('data-ck-memo', txt.replace(/^\[유입:[^\]]*\]\n/,'')); c2.setAttribute('href',smsHref(txt)); }
+    if(c2){ c2.setAttribute('data-ck-memo', txt.replace(/^\[유입:[^\]]*\]\n?/,'')); c2.setAttribute('href',smsHref(txt)); }
     var acts=box.querySelector('.hz-res .acts');
     if(acts && !acts.querySelector('.ck-apply')){
       var a=document.createElement('a');
@@ -1285,9 +1308,13 @@ var KAKAO_URL = "";
         return;
       }
       err.hidden=true;
-      var lines=[inflow(),'[현룡 양성화 무료 사전검토 신청]','연락처: '+phone,'건물 주소: '+addr,'위반 부분: '+(part||'미입력')];
+      var refEl=document.getElementById('apply-ref');
+      var refCode=refEl ? String(refEl.value||'').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'').slice(0,24) : curRef();
+      if(refEl) refEl.value=refCode;
+      var lines=[(refCode?'[유입: '+FROM+' / 추천코드: '+refCode+']':inflow()),'[현룡 양성화 무료 사전검토 신청]','연락처: '+phone,'건물 주소: '+addr,'위반 부분: '+(part||'미입력')];
+      if(refCode) lines.push('추천 할인 코드: '+refCode+' (5% 우대 적용 요청)');
       var chk=''; try{ chk=sessionStorage.getItem('hr_legal_check')||lastMemo||''; }catch(x){ chk=lastMemo; }
-      if(chk){ lines.push(''); lines.push(chk.replace(/^\[유입:[^\]]*\]\n/,'')); }
+      if(chk){ lines.push(''); lines.push(chk.replace(/^\[유입:[^\]]*\]\n?/,'')); }
       var body=lines.join('\n');
       var href=smsHref(body);
       var res=document.getElementById('apResult');
@@ -1309,6 +1336,72 @@ var KAKAO_URL = "";
 
   function init(){ fillSms(); setupKakao(); initApply(); patchResult(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+
+<script>
+/* =====================================================================
+ * 아일육(I6) 회원 추천 할인 코드 (?ref=코드) · 30일 기억 (2026-12-18)
+ * - 주소의 ?ref= 값을 읽어 localStorage 에 {code, expiresAt} 로 30일 저장합니다.
+ * - 새 ?ref= 로 들어오면 최신 코드로 바꾸고, 기간이 지나면 지웁니다.
+ * - 코드가 있으면 안내 배지를 보이고, 신청 칸의 추천 코드 칸에 자동으로 넣습니다.
+ * - 기존 ?from= 유입 기록과 #앵커는 그대로 둡니다.
+ * ===================================================================== */
+(function(){
+  var RKEY='hr_legal_ref';
+  var DAYS=30*24*60*60*1000;
+  function cleanRef(v){ return String(v||'').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'').slice(0,24); }
+  function loadRef(){
+    try{
+      var raw=localStorage.getItem(RKEY); if(!raw) return '';
+      var o=JSON.parse(raw);
+      if(!o || !o.code || !(o.expiresAt>Date.now())){ localStorage.removeItem(RKEY); return ''; }
+      return cleanRef(o.code);
+    }catch(e){ return ''; }
+  }
+  function saveRef(c){ try{ localStorage.setItem(RKEY, JSON.stringify({code:c, expiresAt:Date.now()+DAYS})); }catch(e){} }
+  function clearRef(){ try{ localStorage.removeItem(RKEY); }catch(e){} }
+
+  var q='';
+  try{ q=cleanRef(new URLSearchParams(location.search).get('ref')); }catch(e){}
+  var REF=q;
+  if(q) saveRef(q); else REF=loadRef();
+  window.HR_REF=REF;
+
+  function render(){
+    window.HR_REF=REF;
+    var badges=document.querySelectorAll('[data-ref-badge]');
+    for(var i=0;i<badges.length;i++){
+      badges[i].hidden=!REF;
+      var c=badges[i].querySelector('[data-ref-code]'); if(c) c.textContent=REF;
+    }
+    try{ if(typeof window.hrRefRefreshSms==='function') window.hrRefRefreshSms(); }catch(e){}
+  }
+  function setRef(c, fillInput){
+    REF=cleanRef(c);
+    if(REF) saveRef(REF); else clearRef();
+    if(fillInput){ var inp=document.getElementById('apply-ref'); if(inp) inp.value=REF; }
+    render();
+  }
+  function initRef(){
+    var inp=document.getElementById('apply-ref');
+    if(inp){
+      inp.value=REF;
+      inp.addEventListener('input',function(){ setRef(inp.value,false); });
+      inp.addEventListener('blur',function(){ inp.value=cleanRef(inp.value); setRef(inp.value,false); });
+    }
+    var copies=document.querySelectorAll('[data-ref-copy]');
+    for(var i=0;i<copies.length;i++){
+      copies[i].addEventListener('click',function(){
+        var btn=this, code=REF; if(!code) return;
+        function done(){ var o=btn.textContent; btn.textContent='복사했습니다'; setTimeout(function(){btn.textContent=o;},2000); }
+        function fb(){ var ta=document.createElement('textarea'); ta.value=code; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ prompt('아래 코드를 복사해 주세요.', code); } document.body.removeChild(ta); }
+        if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(code).then(done,fb); } else fb();
+      });
+    }
+    render();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initRef); else initRef();
 })();
 </script>
 
