@@ -125,7 +125,8 @@ window.HYUNRYONG_KAKAO = {
     var id = (cfg.id || '').trim();
     var memo = (memoText || '').trim();
     var isQuote = memo.indexOf('타사 견적') !== -1;
-    var label = isQuote ? '타사 견적 재협의 요청 문구' : '6문항 셀프 체크 내용';
+    var isPerk = memo.indexOf('선택 특전') !== -1;
+    var label = isPerk ? '선택 특전 상담 요청 문구' : (isQuote ? '타사 견적 재협의 요청 문구' : '6문항 셀프 체크 내용');
 
     if (url) {
       if (memo) {
@@ -172,7 +173,7 @@ window.HYUNRYONG_KAKAO = {
         '<div class="hr-kk-tip">지금 바로 상담이 필요하시면 아래 <b>문자 상담</b> 또는 <b>전화 상담</b>을 이용해 주세요.' +
         (memo ? ' 복사된 ' + label + '를 문자로 바로 보내실 수 있습니다.' : '') + '</div>' +
         '<div class="hr-kk-acts">' +
-          '<a class="hr-kk-sms" href="' + smsHref + '">' + (memo ? (isQuote ? '요청 문구 문자로 보내기' : '체크 내용 문자로 보내기') : '문자 상담') + '</a>' +
+          '<a class="hr-kk-sms" href="' + smsHref + '">' + (memo ? ((isQuote || isPerk) ? '요청 문구 문자로 보내기' : '체크 내용 문자로 보내기') : '문자 상담') + '</a>' +
           '<a class="hr-kk-tel" href="tel:' + phoneNum + '">전화 ' + esc(cfg.phone || '1600-3161') + '</a>' +
           (memo ? '<button type="button" class="hr-kk-recopy" id="hrKkReCopy">' + label + ' 다시 복사하기</button>' : '') +
         '</div>';
