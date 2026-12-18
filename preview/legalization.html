@@ -361,6 +361,86 @@ html{overflow-x:clip}
 }
 .hz-mock .hd2 .exb{display:inline-block;background:#D99A24;color:#2D2D2D;font-weight:900;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-right:8px;letter-spacing:.5px}
 .hz-ex{display:inline-block;background:#f3ead6;color:#7a5a10;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+
+/* kakao-system 2026-12-18 */
+.floating .fl-kakao{background:#FEE500;color:#191919}
+.floating .fl-kakao:hover{filter:brightness(.96)}
+.btn-kakao{background:#FEE500!important;color:#191919!important;border:1px solid #e6cf00!important;font-weight:800}
+.btn-kakao:hover{filter:brightness(.96)}
+.btn-kakao svg{width:17px;height:17px;flex:0 0 auto}
+@media (max-width:640px){
+  .floating{left:0;right:0;bottom:0;flex-direction:row;justify-content:center;align-items:center;gap:6px;background:rgba(255,255,255,.97);border-top:1px solid #e6e1d8;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:7px 10px calc(7px + env(safe-area-inset-bottom));z-index:95}
+  .floating a,.floating button{width:auto!important;height:42px!important;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;margin:0;box-shadow:none;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .floating svg{width:16px;height:16px;flex:0 0 auto}
+  .floating .fl-tel,.floating .fl-sms,.floating .fl-kakao{flex:1 1 0;min-width:0}
+  .floating .fl-tel::before{display:none}
+  .floating .fl-tel::after{content:"전화"}
+  .floating .fl-sms{display:flex!important;background:#2D2D2D;color:#fff}
+  .floating .fl-sms::after{content:"문자"}
+  .floating .fl-kakao{display:flex!important;background:#FEE500;color:#191919}
+  .floating .fl-kakao::after{content:"카톡"}
+  .floating .fl-blog{flex:0 0 40px;width:40px!important;padding:0;font-size:17px}
+  .floating .fl-top{display:none!important}
+}
+
+/* legalization cost-4 + kakao-prep 2026-12-18 */
+.hz-cost4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px}
+.hz-cost4 .c4{background:#fff;border:1px solid #e7e1d7;border-radius:14px;padding:20px 18px;box-shadow:0 6px 18px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:8px}
+.hz-cost4 .c4 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#f8efe0;color:#9E1B1E;font-size:13px;font-weight:900}
+.hz-cost4 .c4 h4{font-size:16.5px;font-weight:800;color:#1c1c1c;margin:2px 0 0;line-height:1.35;word-break:keep-all}
+.hz-cost4 .c4 p{font-size:13.5px;line-height:1.6;color:#555;margin:0;word-break:keep-all}
+.hz-cost4 .c4 .tag{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:800;color:#9E1B1E;word-break:keep-all}
+.hz-cost4 .c4.hi{border-color:#d8a33a;background:linear-gradient(180deg,#fffdf8,#fff)}
+.hz-prep{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 6px;max-width:760px}
+.hz-prep span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px}
+.hz-prep span b{color:#FEE500}
+.hz-res .acts .ck-kakao{background:#FEE500;color:#191919;border:1px solid #e6cf00;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:10px;font-size:14.5px;cursor:pointer}
+.hz-res .acts .ck-kakao:hover{filter:brightness(.96)}
+.hz-res .acts .ck-kakao svg{width:17px;height:17px}
+@media (max-width:960px){
+  .hz-cost4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hz-cost4{grid-template-columns:1fr;gap:10px}
+  .hz-cost4 .c4{padding:16px 15px}
+  .hz-res .acts .ck-kakao{width:100%}
+}
+
+/* price-match 2026-12-18 */
+.hz-pm{background:#22262b;color:#fff;padding:84px 0;scroll-margin-top:150px}
+.hz-pm .pm-box{max-width:1040px;margin:0 auto;background:linear-gradient(160deg,#2c3137,#1d2024);border:1px solid rgba(217,163,58,.45);border-radius:22px;padding:48px 46px 38px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.hz-pm .pm-badge{display:inline-block;background:#D9A33A;color:#1d2024;font-size:13px;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:.2px}
+.hz-pm h2{font-size:36px;line-height:1.3;font-weight:900;letter-spacing:-1px;margin:16px 0 12px;color:#fff;word-break:keep-all}
+.hz-pm h2 em{font-style:normal;color:#F2C15B}
+.hz-pm .pm-lead{font-size:17px;line-height:1.65;color:#e6e3dd;margin:0 0 26px;word-break:keep-all}
+.hz-pm ol.pm-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hz-pm ol.pm-steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.hz-pm ol.pm-steps li b.n{width:30px;height:30px;border-radius:50%;background:#9E1B1E;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.hz-pm ol.pm-steps li strong{font-size:16px;line-height:1.4;color:#fff;word-break:keep-all}
+.hz-pm ol.pm-steps li span{font-size:13.5px;line-height:1.55;color:#cfcbc3;word-break:keep-all}
+.hz-pm .pm-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.hz-pm .pm-btns a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;font-size:16px;font-weight:800;text-decoration:none;word-break:keep-all}
+.hz-pm .pm-btns .pm-kk{background:#FEE500;color:#191919}
+.hz-pm .pm-btns .pm-sms{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.hz-pm .pm-btns svg{width:18px;height:18px;flex:0 0 auto}
+.hz-pm .pm-note{font-size:13px;line-height:1.6;color:#b9b5ad;margin:0;word-break:keep-all}
+@media (max-width:860px){
+  .hz-pm{padding:56px 0}
+  .hz-pm .pm-box{padding:34px 24px 28px}
+  .hz-pm h2{font-size:30px}
+  .hz-pm ol.pm-steps{grid-template-columns:1fr;gap:10px}
+  .hz-pm ol.pm-steps li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .hz-pm ol.pm-steps li span{flex:1 1 100%;padding-left:42px}
+}
+@media (max-width:640px){
+  .hz-pm{padding:44px 0}
+  .hz-pm .pm-box{padding:26px 18px 22px;border-radius:18px}
+  .hz-pm h2{font-size:25px;letter-spacing:-.6px}
+  .hz-pm .pm-lead{font-size:15px}
+  .hz-pm .pm-btns{flex-direction:column}
+  .hz-pm .pm-btns a{width:100%;padding:0 14px;font-size:15px}
+  .hz-pm .pm-note{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -493,6 +573,23 @@ html{overflow-x:clip}
   <p class="hz-after rv">양성화가 끝난 뒤에도 현룡이 청소·시설 관리로 건물을 계속 돌봅니다. <a href="../service.html">건물관리 서비스 보기 →</a></p>
   <div class="lg-btns" style="justify-content:center"><a class="btn btn-red" href="#check">내 건물 견적 비교 받아보기</a><a class="btn btn-o" href="sms:01097318000">문자로 주소·사진 보내기</a></div>
 </div></section>
+<section class="hz-pm" id="price-match"><div class="wrap">
+  <div class="pm-box rv">
+    <span class="pm-badge">타사 견적서 가격 맞춤 재상담</span>
+    <h2>다른 곳 견적이 더 저렴하다면?<br><em>견적서를 보내 주세요.</em><br>최대한 그 가격에 맞춰 드립니다</h2>
+    <p class="pm-lead">현룡이 비교해 드린 건축사 견적보다 다른 건축사사무소 견적이 더 낮다면, 그 견적서를 현룡으로 보내 주세요. 같은 조건인지 먼저 확인하고, 협력 건축사와 한 번 더 상담해 가격을 다시 맞춰 드립니다.</p>
+    <ol class="pm-steps">
+      <li><b class="n">1</b><strong>다른 건축사 견적서 보내기</strong><span>견적서 사진이나 PDF를 문자 또는 카톡으로 보내 주세요.</span></li>
+      <li><b class="n">2</b><strong>업무 범위·포함 항목 대조</strong><span>협력 건축사와 함께 도면 작성·심의·신고 등 포함 항목을 견적서와 맞춰 봅니다.</span></li>
+      <li><b class="n">3</b><strong>같은 조건으로 견적 재안내</strong><span>같은 조건 기준으로 최대한 맞춘 견적을 다시 안내해 드립니다.</span></li>
+    </ol>
+    <div class="pm-btns">
+      <a class="pm-kk" href="#kakao" data-kakao-btn="1" data-kakao-memo="[현룡 양성화 타사 견적 재협의 요청]&#10;건물 주소: &#10;타사 견적 금액: &#10;견적서 사진 첨부 예정"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg> 카톡으로 타사 견적서 보내기</a>
+      <a class="pm-sms" href="sms:01097318000" data-sms-memo="[현룡 양성화 타사 견적 재협의 요청]&#10;건물 주소: &#10;타사 견적 금액: &#10;견적서 사진 첨부 예정"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 문자로 타사 견적서 보내기</a>
+    </div>
+    <p class="pm-note">※ 동일한 건물·업무 범위(도면 작성·심의·신고 포함 여부) 기준이며, 포함 항목 차이나 현장 여건에 따라 최종 금액은 건축사 검토 후 안내됩니다.</p>
+  </div>
+</div></section>
 
 <section class="sec hz-check" id="check" style="scroll-margin-top:150px"><div class="wrap">
   <div class="tit center rv"><span class="en" style="color:var(--gold)">Hyunryong 6-Question Check</span><h2>내 건물, <em>6문항 셀프 체크</em></h2><p>한 문제씩 눌러 답하면, 상담 전에 내 상황을 한 장으로 정리해 드립니다.</p></div>
@@ -502,6 +599,7 @@ html{overflow-x:clip}
   </div>
   <div class="hz-crit rv"><span style="background:none;border:0;font-weight:800">특별법 기본 기준</span><span><b>2023.12.31</b>까지 사실상 완공</span><span>연면적 <b>절반 이상</b> 주거용</span><span>신고 기간 <b>2026.12.17 ~ 2028.06.16</b></span></div>
 </div></section>
+
 <div class="hz-toast" id="hzToast">내용을 복사했어요. 카톡이나 문자에 붙여 넣어 주세요.</div>
 
 <section class="sec gray" id="pain" style="scroll-margin-top:150px"><div class="wrap">
@@ -599,6 +697,32 @@ html{overflow-x:clip}
 
 <section class="sec gray" id="cost" style="scroll-margin-top:150px"><div class="wrap">
   <div class="tit center rv"><span class="en">Cost</span><h2>비용은 이렇게 <em>설명</em>해 드립니다</h2><p>건축사 비용은 건물마다 달라 견적을 따로 받습니다. 이행강제금·과태료는 아래 식으로 계산하고, <b>무료 사전검토 때 내 건물 기준 예상 비용</b>을 한 장에 비교해 드립니다.</p></div>
+  <div class="hz-cost4 rv">
+    <div class="c4 hi">
+      <span class="n">01</span>
+      <h4>건축사 신고대행 수수료</h4>
+      <p>법으로 정해진 공시가격이 없어 건물 형태·면적·난이도와 사무소마다 금액이 크게 다릅니다.</p>
+      <div class="tag">→ 현룡이 약 10곳 견적을 먼저 받아 비교</div>
+    </div>
+    <div class="c4">
+      <span class="n">02</span>
+      <h4>증축 면적 건물 취득세</h4>
+      <p>양성화로 늘어나는 건물 면적에 대한 취득세가 별도로 부과될 수 있습니다(토지 지분 변동 없음). 기존 납부 이력이 있다면 중복 여부를 확인합니다.</p>
+      <div class="tag">과세표준·주택 수·지자체 기준 확인 필요</div>
+    </div>
+    <div class="c4">
+      <span class="n">03</span>
+      <h4>행정·등기·보완 부대비용</h4>
+      <p>면허세, 건축물대장 변경 후 등기 신청 비용, 건축위원회 보완 조건(소방·안전 등) 이행 시 별도 비용이 생길 수 있습니다.</p>
+      <div class="tag">건물 상태·심의 조건에 따라 상이</div>
+    </div>
+    <div class="c4">
+      <span class="n">04</span>
+      <h4>이행강제금·과태료 정산</h4>
+      <p>기존 납부 횟수, 체납 여부, 아직 적발되지 않은 자진신고 여부에 따라 정산 범위가 달라집니다.</p>
+      <div class="tag">아래 계산 방식 예시 참고</div>
+    </div>
+  </div>
   <div class="lg-cost rv">
     <div class="eq">법정 과태료 = <em>이행강제금 5회분</em> − 이미 낸 이행강제금</div>
     <h4>예시 · ㎡당 시가표준액 70만 원, 허가 없이 10㎡ 증축</h4>
@@ -638,7 +762,7 @@ html{overflow-x:clip}
 
 <section class="sec" id="faq" style="scroll-margin-top:150px"><div class="wrap" style="max-width:1000px">
   <div class="tit center rv"><span class="en">FAQ</span><h2>자주 묻는 질문</h2></div>
-  <div class="acc faq rv"><div class="acc-item"><button class="acc-q"><span class="q">Q</span>건축사 견적 비교는 어떻게 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">주소와 위반 부분 사진을 보내 주시면, 현룡이 같은 자료로 협력 건축사 약 10곳에 견적을 요청합니다. 그중 가장 저렴한 3곳을 골라 포함된 일, 추가 비용이 생길 수 있는 부분, 현룡 의견을 한 장에 정리해 보내 드립니다. 사장님은 비교표를 보고 고르시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>가장 싼 곳이 꼭 좋은 건가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">꼭 그렇지는 않습니다. 처음 견적은 낮아도 측량이나 구조 안전 확인처럼 나중에 비용이 붙는 경우가 있습니다. 그래서 현룡은 가격과 함께 포함된 일과 추가 비용 가능성까지 짚어서 비교해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>6문항 셀프 체크 결과는 믿어도 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">셀프 체크는 상담 전에 상황을 정리해 보는 참고용이며, 법적 효력은 없습니다. 이름이나 연락처는 묻지 않고, 답한 내용은 어디에도 저장되지 않습니다. 최종 가능 여부는 건축물대장 확인, 현장조사, 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>신고했다가 오히려 걸리면 어떡하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">그래서 신고 전에 비공개 무료 사전진단을 먼저 해 드립니다. 구청에 알리기 전에 현룡이 먼저 살펴보고, 되는지 안 되는지와 위험한 부분을 솔직하게 알려 드립니다. 그 결과를 보고 진행 여부를 정하시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>그냥 두는 것과 양성화, 뭐가 더 이득인지 알 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 매년 내는 이행강제금과 양성화에 드는 비용을 한 장에 비교해 드립니다. 몇 년이면 본전인지 보이게 정리합니다. 정확한 금액은 건물 상태와 사전검토 결과에 따라 달라집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>서류가 복잡한데 구청에 직접 가야 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">현장 확인, 도면, 건축사 연결, 서류 준비, 접수 진행까지 현룡이 챙깁니다. 진행 상황은 단계마다 카톡으로 알려 드립니다. 건축사 업무는 협력 건축사가 수행합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>우리 건물도 양성화가 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물마다 달라서 지금 바로 답드리기 어렵습니다. 주소를 알려 주시면 건축물대장과 토지이용계획을 확인해 대상이 되는지 먼저 살펴봅니다. 최종 가능 여부는 현장조사와 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>무료 사전검토는 정말 무료인가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네, 주소만 알려 주시면 무료로 사전검토를 해 드립니다. 대장·토지이용계획 확인, 대상 여부, 예상 비용 안내까지가 사전검토입니다. 건축사의 현장조사나 설계도서 작업은 따로 견적을 받습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>현룡이 직접 설계와 신고를 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">아닙니다. 현룡은 상담 창구입니다. 현장조사·설계도서·신고 같은 건축사 업무는 협력 건축사가 맡습니다. 현룡은 건축사사무소가 아니며, 건물주님이 어려운 절차를 덜 힘들게 지나도록 돕습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>비용은 얼마나 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물 상태, 도면 상태, 위반 면적, 지역에 따라 달라서 일괄 금액을 말씀드리기 어렵습니다. 현룡이 건축사 약 10곳에 견적을 받아 가장 저렴한 3곳을 비교해 드립니다. 이행강제금·과태료 예상액도 함께 설명해 드립니다.</p></div></div><div class="acc-item" data-promo="dec"><button class="acc-q"><span class="q">Q</span>12월 사전계약 10% 할인은 무엇인가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">2026년 12월까지 사전계약하신 분께 10% 할인을 드립니다. 적용 범위와 세부 조건은 상담할 때 자세히 안내해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>지금 바로 신고할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 「특정건축물 정리에 관한 특별조치법」은 2026년 12월 17일부터 시행되었고, 신고는 2028년 6월 16일까지 받습니다. 신고 전에 무료 사전검토부터 받아 보세요. 세부 기준은 시행령·조례와 관할청 확인이 필요합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>이행강제금을 이미 냈는데 어떻게 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">국토교통부 안내에 따르면 법정 과태료는 이행강제금 5회분에서 이미 낸 이행강제금을 뺀 금액입니다. 실제 금액은 시가표준액, 조례, 감경 여부, 부과·납부 이력에 따라 달라집니다. 부과 내역을 알려 주시면 함께 확인해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>공인중개사인데 제휴할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 중개사무소 제휴 안내서가 따로 있습니다. 매물 주소만 보내 주시면 무료 사전검토를 해 드리고, 건물주 동의하에 진행 상황도 공유합니다. 위 「중개사 제휴」의 안내서를 내려받아 확인해 주세요.</p></div></div></div>
+  <div class="acc faq rv"><div class="acc-item"><button class="acc-q"><span class="q">Q</span>건축사 수수료 외에 어떤 비용이 따로 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">양성화를 진행할 때는 ① 건축사 신고대행 수수료 외에도 ② 증축 면적에 대한 건물 취득세, ③ 면허세·등기 신청·건축위원회 보완 이행 등 행정 부대비용, ④ 이행강제금·과태료 정산 비용이 건물 상황에 따라 함께 발생할 수 있습니다. 무료 사전검토 때 내 건물 기준으로 예상 항목을 빠짐없이 짚어 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>건축사 견적 비교는 어떻게 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">주소와 위반 부분 사진을 보내 주시면, 현룡이 같은 자료로 협력 건축사 약 10곳에 견적을 요청합니다. 그중 가장 저렴한 3곳을 골라 포함된 일, 추가 비용이 생길 수 있는 부분, 현룡 의견을 한 장에 정리해 보내 드립니다. 사장님은 비교표를 보고 고르시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>가장 싼 곳이 꼭 좋은 건가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">꼭 그렇지는 않습니다. 처음 견적은 낮아도 측량이나 구조 안전 확인처럼 나중에 비용이 붙는 경우가 있습니다. 그래서 현룡은 가격과 함께 포함된 일과 추가 비용 가능성까지 짚어서 비교해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>6문항 셀프 체크 결과는 믿어도 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">셀프 체크는 상담 전에 상황을 정리해 보는 참고용이며, 법적 효력은 없습니다. 이름이나 연락처는 묻지 않고, 답한 내용은 어디에도 저장되지 않습니다. 최종 가능 여부는 건축물대장 확인, 현장조사, 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>신고했다가 오히려 걸리면 어떡하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">그래서 신고 전에 비공개 무료 사전진단을 먼저 해 드립니다. 구청에 알리기 전에 현룡이 먼저 살펴보고, 되는지 안 되는지와 위험한 부분을 솔직하게 알려 드립니다. 그 결과를 보고 진행 여부를 정하시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>그냥 두는 것과 양성화, 뭐가 더 이득인지 알 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 매년 내는 이행강제금과 양성화에 드는 비용을 한 장에 비교해 드립니다. 몇 년이면 본전인지 보이게 정리합니다. 정확한 금액은 건물 상태와 사전검토 결과에 따라 달라집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>서류가 복잡한데 구청에 직접 가야 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">현장 확인, 도면, 건축사 연결, 서류 준비, 접수 진행까지 현룡이 챙깁니다. 진행 상황은 단계마다 카톡으로 알려 드립니다. 건축사 업무는 협력 건축사가 수행합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>우리 건물도 양성화가 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물마다 달라서 지금 바로 답드리기 어렵습니다. 주소를 알려 주시면 건축물대장과 토지이용계획을 확인해 대상이 되는지 먼저 살펴봅니다. 최종 가능 여부는 현장조사와 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>무료 사전검토는 정말 무료인가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네, 주소만 알려 주시면 무료로 사전검토를 해 드립니다. 대장·토지이용계획 확인, 대상 여부, 예상 비용 안내까지가 사전검토입니다. 건축사의 현장조사나 설계도서 작업은 따로 견적을 받습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>현룡이 직접 설계와 신고를 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">아닙니다. 현룡은 상담 창구입니다. 현장조사·설계도서·신고 같은 건축사 업무는 협력 건축사가 맡습니다. 현룡은 건축사사무소가 아니며, 건물주님이 어려운 절차를 덜 힘들게 지나도록 돕습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>비용은 얼마나 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물 상태, 도면 상태, 위반 면적, 지역에 따라 달라서 일괄 금액을 말씀드리기 어렵습니다. 현룡이 건축사 약 10곳에 견적을 받아 가장 저렴한 3곳을 비교해 드립니다. 이행강제금·과태료 예상액도 함께 설명해 드립니다.</p></div></div><div class="acc-item" data-promo="dec"><button class="acc-q"><span class="q">Q</span>12월 사전계약 10% 할인은 무엇인가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">2026년 12월까지 사전계약하신 분께 10% 할인을 드립니다. 적용 범위와 세부 조건은 상담할 때 자세히 안내해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>지금 바로 신고할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 「특정건축물 정리에 관한 특별조치법」은 2026년 12월 17일부터 시행되었고, 신고는 2028년 6월 16일까지 받습니다. 신고 전에 무료 사전검토부터 받아 보세요. 세부 기준은 시행령·조례와 관할청 확인이 필요합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>이행강제금을 이미 냈는데 어떻게 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">국토교통부 안내에 따르면 법정 과태료는 이행강제금 5회분에서 이미 낸 이행강제금을 뺀 금액입니다. 실제 금액은 시가표준액, 조례, 감경 여부, 부과·납부 이력에 따라 달라집니다. 부과 내역을 알려 주시면 함께 확인해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>공인중개사인데 제휴할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 중개사무소 제휴 안내서가 따로 있습니다. 매물 주소만 보내 주시면 무료 사전검토를 해 드리고, 건물주 동의하에 진행 상황도 공유합니다. 위 「중개사 제휴」의 안내서를 내려받아 확인해 주세요.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>다른 건축사사무소에서 더 저렴한 견적을 받았는데 맞출 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">그 견적서를 현룡으로 보내 주세요. 사진이나 PDF로 문자·카톡에 보내 주시면 됩니다. 협력 건축사와 함께 도면 작성·심의·신고 같은 포함 항목이 같은지 먼저 확인합니다. 그다음 같은 조건 기준으로 최대한 맞춘 견적을 다시 안내해 드립니다. 포함 항목이나 현장 여건이 다르면 최종 금액은 건축사 검토 후 달라질 수 있습니다.</p></div></div></div>
 </div></section>
 
 <section class="sec" style="padding:60px 0 20px"><div class="wrap"><div class="lg-light rv"><p>양성화 후 건물관리도 필요하시면, 현룡이 청소·시설관리를 가볍게 이어서 도와드립니다.</p><a class="btn btn-red" href="../service.html">건물관리 서비스 보기 →</a></div></div></section>
@@ -646,9 +770,10 @@ html{overflow-x:clip}
 <section class="lg-cta" id="consult"><div class="wrap">
   <h2>주소만 알려 주세요.<br>무료로 사전검토해 드립니다.</h2>
   <p>무료 사전검토 때 예상 비용(이행강제금·과태료·양성화 비용)을 알려 드리고, 건축사 견적 3곳을 비교해 드립니다 · <span data-promo="dec" data-after="사전계약 혜택은 상담 시 안내">12월까지 사전계약 10% 할인</span></p>
+  <div class="hz-prep"><span><b>준비 1</b> 건물 주소</span><span><b>준비 2</b> 위반 부분 사진(선택)</span><span><b>준비 3</b> 이행강제금 고지서·납부 이력(있다면)</span></div>
   <a class="tel" href="tel:16003161">1600-3161</a>
   <a class="tel2" href="tel:01097318000">010-9731-8000</a>
-  <div class="btns"><a class="btn" href="#check"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 무료 예상 비용 받아보기</a><a class="btn d" href="sms:01097318000">문자로 주소 보내기</a><a class="btn d" href="../contact.html#inquiry-sec">온라인 상담 신청</a></div>
+  <div class="btns"><a class="btn" href="#check"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 무료 예상 비용 받아보기</a><a class="btn btn-kakao" href="#kakao" data-kakao-btn="1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg> 카톡으로 바로 상담</a><a class="btn d" href="sms:01097318000">문자로 주소 보내기</a><a class="btn d" href="../contact.html#inquiry-sec">온라인 상담 신청</a></div>
   <p class="lg-disc">※ 양성화 가능 여부와 진행 방법은 건축사 검토 및 관련 법령에 따라 달라질 수 있습니다. 현룡은 상담 창구이며, 현장조사·설계·신고 등 건축사 업무는 협력 건축사가 수행합니다. 세부 기준은 시행령·조례와 관할청 확인이 필요합니다.</p>
   <p style="margin-top:18px;font-weight:800;font-size:17px">건물 청소 관리부터 매각까지, 건물의 든든한 파트너 주식회사 현룡</p>
 </div></section>
@@ -687,6 +812,7 @@ html{overflow-x:clip}
 <div class="floating">
   <a class="fl-tel" href="tel:16003161" aria-label="전화상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="tip">전화상담 1600-3161</span></a>
   <a class="fl-sms" href="sms:01097318000" aria-label="문자상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span class="tip">문자상담 010-9731-8000</span></a>
+  <a class="fl-kakao" href="#kakao" data-kakao-btn="1" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg><span class="tip">카톡 상담</span></a>
   <a class="fl-blog" href="https://blog.naver.com/drstone0909" target="_blank" rel="noopener" aria-label="블로그">N<span class="tip">네이버 블로그</span></a>
   <button class="fl-top" aria-label="맨 위로">↑</button>
 </div>
@@ -743,7 +869,7 @@ html{overflow-x:clip}
     var sms='sms:01097318000'+(ios?'&':'?')+'body='+encodeURIComponent(memo);
     var fl=lv==='n'?'':'<div class="hz-rflow"><span>건축사 약 10곳 견적</span><i>→</i><span>현룡이 3곳 비교</span><i>→</i><span class="on">사장님 선택</span></div>';
     var pick=lv==='n'?'':'<p class="pick">'+W[A.want]+'</p>';
-    box.innerHTML='<div class="hz-res '+lv+'"><span class="badge">'+R.b+'</span><h3>'+R.h+'</h3>'+pick+'<p class="why">'+esc(R.w)+'</p><ul class="nexts">'+R.n.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+fl+'<div class="memo" id="hzMemo">'+esc(memo)+'</div><div class="acts"><button type="button" class="c1" id="hzCopy">내용 복사하기</button><a class="c2" href="'+sms+'">문자로 보내기</a><a class="c3" href="tel:16003161">전화 1600-3161</a></div><p class="kk">카톡으로 상담하실 때는 「내용 복사하기」를 누른 뒤 붙여 넣어 주세요. 온라인으로 남기시려면 <a href="../contact.html#inquiry-sec" style="color:var(--red);font-weight:800">무료 상담 신청</a>을 이용해 주세요.</p><div class="reb"><button type="button" class="re" id="hzFix">← 마지막 답 고치기</button><button type="button" class="re" id="hzRe">처음부터 다시 하기</button></div><p class="disc">※ 이 셀프 체크는 참고용이며 법적 효력이 없습니다. 답한 내용은 이 화면에서만 쓰이고 어디에도 저장·전송되지 않습니다. 최종 가능 여부는 건축물대장 확인, 현장조사, 심의로 정해집니다. 가능 여부·기간·비용은 건축사 검토·심의·관할청 기준에 따라 달라질 수 있습니다.</p></div>';
+    box.innerHTML='<div class="hz-res '+lv+'"><span class="badge">'+R.b+'</span><h3>'+R.h+'</h3>'+pick+'<p class="why">'+esc(R.w)+'</p><ul class="nexts">'+R.n.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+fl+'<div class="memo" id="hzMemo">'+esc(memo)+'</div><div class="acts"><button type="button" class="ck-kakao" id="hzKakao" data-kakao-btn="1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg> 카톡으로 바로 상담</button><button type="button" class="c1" id="hzCopy">내용 복사하기</button><a class="c2" href="'+sms+'">문자로 보내기</a><a class="c3" href="tel:16003161">전화 1600-3161</a></div><p class="kk">「카톡으로 바로 상담」을 누르면 체크 내용이 자동 복사된 뒤 카카오톡으로 연결됩니다. 온라인으로 남기시려면 <a href="../contact.html#inquiry-sec" style="color:var(--red);font-weight:800">무료 상담 신청</a>을 이용해 주세요.</p><div class="reb"><button type="button" class="re" id="hzFix">← 마지막 답 고치기</button><button type="button" class="re" id="hzRe">처음부터 다시 하기</button></div><p class="disc">※ 이 셀프 체크는 참고용이며 법적 효력이 없습니다. 답한 내용은 이 화면에서만 쓰이고 어디에도 저장·전송되지 않습니다. 최종 가능 여부는 건축물대장 확인, 현장조사, 심의로 정해집니다. 가능 여부·기간·비용은 건축사 검토·심의·관할청 기준에 따라 달라질 수 있습니다.</p></div>';
     document.getElementById('hzCopy').addEventListener('click',function(){copy(memo)});
     document.getElementById('hzFix').addEventListener('click',function(){region()});
     document.getElementById('hzRe').addEventListener('click',function(){A={};i=0;rgv=0;step();document.getElementById('check').scrollIntoView({behavior:'smooth'})});
@@ -792,5 +918,6 @@ html{overflow-x:clip}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
+<script src="kakao-config.js"></script>
 </body>
 </html>

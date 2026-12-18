@@ -234,6 +234,27 @@ html{overflow-x:clip}
 }
 .hz-mock .hd2 .exb{display:inline-block;background:#D99A24;color:#2D2D2D;font-weight:900;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-right:8px;letter-spacing:.5px}
 .hz-ex{display:inline-block;background:#f3ead6;color:#7a5a10;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+
+/* kakao-system 2026-12-18 */
+.floating .fl-kakao{background:#FEE500;color:#191919}
+.floating .fl-kakao:hover{filter:brightness(.96)}
+.btn-kakao{background:#FEE500!important;color:#191919!important;border:1px solid #e6cf00!important;font-weight:800}
+.btn-kakao:hover{filter:brightness(.96)}
+.btn-kakao svg{width:17px;height:17px;flex:0 0 auto}
+@media (max-width:640px){
+  .floating{left:0;right:0;bottom:0;flex-direction:row;justify-content:center;align-items:center;gap:6px;background:rgba(255,255,255,.97);border-top:1px solid #e6e1d8;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:7px 10px calc(7px + env(safe-area-inset-bottom));z-index:95}
+  .floating a,.floating button{width:auto!important;height:42px!important;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;margin:0;box-shadow:none;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .floating svg{width:16px;height:16px;flex:0 0 auto}
+  .floating .fl-tel,.floating .fl-sms,.floating .fl-kakao{flex:1 1 0;min-width:0}
+  .floating .fl-tel::before{display:none}
+  .floating .fl-tel::after{content:"전화"}
+  .floating .fl-sms{display:flex!important;background:#2D2D2D;color:#fff}
+  .floating .fl-sms::after{content:"문자"}
+  .floating .fl-kakao{display:flex!important;background:#FEE500;color:#191919}
+  .floating .fl-kakao::after{content:"카톡"}
+  .floating .fl-blog{flex:0 0 40px;width:40px!important;padding:0;font-size:17px}
+  .floating .fl-top{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -387,7 +408,7 @@ html{overflow-x:clip}
     <h2>건물의 오늘부터 내일의 가치까지,<br>현룡이 함께합니다</h2>
     <a class="tel" href="tel:16003161">1600-3161</a>
     <p>무료 상담 신청 시 <b style="color:#f2b443">「건물의 가치를 올리는 13가지 노하우」 전자책</b>을 무료로 보내드립니다</p>
-    <div class="btns" style="justify-content:center"><a class="btn btn-grad" href="../contact.html#inquiry-sec">무료 상담 신청하기 <span class="arr">→</span></a><a class="btn btn-line" href="sms:01097318000">문자 상담 010-9731-8000</a></div>
+    <div class="btns" style="justify-content:center"><a class="btn btn-grad" href="../contact.html#inquiry-sec">무료 상담 신청하기 <span class="arr">→</span></a><a class="btn btn-kakao" href="#kakao" data-kakao-btn="1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg> 카톡 상담</a><a class="btn btn-line" href="sms:01097318000">문자 상담 010-9731-8000</a></div>
   </div>
 </section>
 <footer class="ft">
@@ -425,6 +446,7 @@ html{overflow-x:clip}
 <div class="floating">
   <a class="fl-tel" href="tel:16003161" aria-label="전화상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="tip">전화상담 1600-3161</span></a>
   <a class="fl-sms" href="sms:01097318000" aria-label="문자상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span class="tip">문자상담 010-9731-8000</span></a>
+  <a class="fl-kakao" href="#kakao" data-kakao-btn="1" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg><span class="tip">카톡 상담</span></a>
   <a class="fl-blog" href="https://blog.naver.com/drstone0909" target="_blank" rel="noopener" aria-label="블로그">N<span class="tip">네이버 블로그</span></a>
   <button class="fl-top" aria-label="맨 위로">↑</button>
 </div>
@@ -464,5 +486,6 @@ html{overflow-x:clip}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
+<script src="kakao-config.js"></script>
 </body>
 </html>
