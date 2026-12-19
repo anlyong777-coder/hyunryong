@@ -987,8 +987,8 @@ html{overflow-x:clip}
 <section class="sec" id="flyer" style="scroll-margin-top:150px"><div class="wrap">
   <div class="tit center rv"><span class="en">Flyer</span><h2>현룡 <em>안내 전단지</em></h2><p>이미지를 누르면 크게 볼 수 있습니다.</p></div>
   <div class="lg-fl">
-    <a class="rv" href="../images/legal-flyer-front.jpg" target="_blank" rel="noopener"><img src="../images/legal-flyer-front.jpg" alt="현룡 위반건축물 양성화 전단지 앞면" loading="lazy"><span>앞면 · 위반건축물 양성화 무료 사전검토</span></a>
-    <a class="rv d1" href="../images/legal-flyer-back.jpg" target="_blank" rel="noopener"><img src="../images/legal-flyer-back.jpg" alt="현룡 건물 가치 상승 토탈서비스 전단지 뒷면" loading="lazy"><span>뒷면 · 건물 가치 상승 토탈서비스</span></a>
+    <a class="rv" href="../images/legal-flyer-front.jpg" target="_blank" rel="noopener"><img src="../images/legal-flyer-front.jpg" alt="현룡 위반건축물 양성화 전단지 앞면"><span>앞면 · 위반건축물 양성화 무료 사전검토</span></a>
+    <a class="rv d1" href="../images/legal-flyer-back.jpg" target="_blank" rel="noopener"><img src="../images/legal-flyer-back.jpg" alt="현룡 건물 가치 상승 토탈서비스 전단지 뒷면"><span>뒷면 · 건물 가치 상승 토탈서비스</span></a>
   </div>
 </div></section>
 
@@ -1406,18 +1406,20 @@ var KAKAO_URL = "";
 </script>
 
 <script>
-/* #앵커로 들어올 때 위치 보정: 처음 불러올 때 부드러운 스크롤 도중 위쪽 내용 높이가 바뀌면
-   좁은 화면(360px 등)에서 대상 섹션이 상단 고정 메뉴에 가려지는 문제를 막습니다.
-   불러온 뒤 스크롤이 끝나면 대상 위치를 한 번 다시 맞추고, 방문자가 직접 움직였으면 건드리지 않습니다. */
+/* #앵커 위치 보정: 부드러운 스크롤 도중 위쪽 내용(늦게 뜨는 사진 등) 높이가 바뀌면
+   대상 섹션이 상단 고정 메뉴에 가려지거나 앞 섹션에 멈추는 문제를 막습니다.
+   처음 불러올 때와 페이지 안 메뉴(#링크)를 누를 때 모두 대상 위치를 다시 맞추고,
+   방문자가 그 사이에 직접 스크롤하면 건드리지 않습니다. (2026-12-20 페이지 안 메뉴 클릭 보정 추가) */
 (function(){
-  var user=false;
-  ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){user=true;},{passive:true});});
-  function fix(){
-    if(user) return;
+  var gen=0;
+  function target(){
     var id=''; try{ id=decodeURIComponent((location.hash||'').slice(1)); }catch(e){ id=(location.hash||'').slice(1); }
-    if(!id) return;
-    var el=document.getElementById(id);
-    if(!el) return;
+    if(!id) return null;
+    return document.getElementById(id);
+  }
+  function fix(g){
+    if(g!==gen) return;
+    var el=target(); if(!el) return;
     var m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
     var want=el.getBoundingClientRect().top-m;
     if(Math.abs(want)<3) return;
@@ -1426,7 +1428,17 @@ var KAKAO_URL = "";
     window.scrollTo(0, window.scrollY+want);
     document.documentElement.style.scrollBehavior=sb;
   }
-  function start(){ setTimeout(fix,1500); setTimeout(fix,2600); }
+  function schedule(list){ var g=++gen; list.forEach(function(t){ setTimeout(function(){ fix(g); },t); }); }
+  ['wheel','touchmove'].forEach(function(t){ addEventListener(t,function(){ gen++; },{passive:true}); });
+  addEventListener('keydown',function(e){ if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key)>=0) gen++; });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var h=a.getAttribute('href'); if(!h || h.length<2 || h==='#kakao') return;
+    schedule([700,1400,2200,3200]);
+  },true);
+  window.addEventListener('hashchange',function(){ schedule([700,1400,2200,3200]); });
+  function start(){ schedule([1500,2600]); }
   if(document.readyState==='complete') start(); else window.addEventListener('load',start);
 })();
 </script>
