@@ -567,7 +567,7 @@ html{overflow-x:clip}
 .hz-trust-100 span{font-size:14.5px;font-weight:700;color:inherit}
 .hz-ab-vs .hz-trust-100{margin-top:14px}
 
-/* 아일육 회원 추천 할인 코드 (2026-12-18) */
+/* 아일육 회원 할인 쿠폰 번호 (2026-12-18, 2026-12-19 명칭 변경) */
 .hz-ref{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0;padding:12px 14px;border:2px solid #D9A33A;border-radius:12px;background:#fff8e8;word-break:keep-all}
 .hz-ref[hidden]{display:none!important}
 .hz-ref .hz-ref-t{margin:0;flex:1 1 240px;font-size:14.5px;line-height:1.55;font-weight:700;color:#333}
@@ -639,8 +639,8 @@ html{overflow-x:clip}
       <a class="btn btn-o" href="tel:16003161">전화 1600-3161</a>
     </div>
     <p class="hz-trust"><b>관리 중인 건물 100+</b><span>현룡은 현재 100곳 이상의 건물을 관리하고 있습니다.</span></p>
-    <p class="hz-region"><b>상담 지역:</b> 서울 노원·도봉, 경기 의정부 및 수도권 북부</p>
-    <div class="hz-ref" data-ref-badge hidden><p class="hz-ref-t">추천 할인 코드 <b data-ref-code></b> 적용 중 · 사전 견적 안내 시 5% 우대(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 코드를 말씀해 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>코드 복사</button></div>
+    <p class="hz-region"><b>상담 지역:</b> 전국 (서울·경기 및 지방 모두 상담 가능)</p>
+    <div class="hz-ref" data-ref-badge hidden><p class="hz-ref-t">할인 쿠폰 번호 <b data-ref-code></b> 적용 중 · 상담 시 쿠폰 번호를 먼저 말씀해 주시면 추가 할인 혜택을 드립니다(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 번호를 알려 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>번호 복사</button></div>
     <p class="lg-note">※ 가능 여부·기간·비용은 건축사 검토·심의·관할청 기준에 따라 달라질 수 있습니다.</p>
   </div>
   <div class="hz-report rv d1" aria-label="현룡 견적 비교 리포트 예시">
@@ -794,7 +794,7 @@ html{overflow-x:clip}
 
 <section class="sec hz-apply" id="apply" style="scroll-margin-top:150px"><div class="wrap">
   <div class="tit center rv"><span class="en">Free Check Request</span><h2>연락처와 주소만 남겨 주세요.<br><em>무료 사전검토</em>를 신청하실 수 있습니다</h2><p>입력하신 내용은 문자 본문으로 정리됩니다. 내용을 확인한 뒤 보내 주시면 현룡이 확인 후 연락드립니다.</p></div>
-  <div class="hz-ref hz-ref-apply" data-ref-badge hidden><p class="hz-ref-t">추천 할인 코드 <b data-ref-code></b> 적용 중 · 사전 견적 안내 시 5% 우대(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 코드를 말씀해 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>코드 복사</button></div>
+  <div class="hz-ref hz-ref-apply" data-ref-badge hidden><p class="hz-ref-t">할인 쿠폰 번호 <b data-ref-code></b> 적용 중 · 상담 시 쿠폰 번호를 먼저 말씀해 주시면 추가 할인 혜택을 드립니다(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 번호를 알려 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>번호 복사</button></div>
   <form class="ap-form rv" id="apForm" novalidate>
     <div class="ap-row">
       <label for="apPhone">연락처 <b>필수</b></label>
@@ -809,13 +809,13 @@ html{overflow-x:clip}
       <input type="text" id="apPart" name="part" placeholder="예: 베란다·옥탑">
     </div>
     <div class="ap-row ap-ref">
-      <label for="apply-ref">추천 할인 코드 <span>선택</span></label>
-      <input type="text" id="apply-ref" name="ref" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: I6-01">
-      <p class="ap-ref-note">추천 코드 입력 시 사전 견적 안내에 5% 우대 혜택을 반영해 드립니다. (현룡 진행 기준 · 타 혜택 중복 불가)</p>
+      <label for="apply-ref">할인 쿠폰 번호 <span>선택</span></label>
+      <input type="text" id="apply-ref" name="ref" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AI6-1234">
+      <p class="ap-ref-note">상담 시 할인 쿠폰 번호를 먼저 입력·제시하시면 추가 할인 혜택을 드립니다. (현룡 진행 기준 · 타 혜택 중복 불가)</p>
     </div>
     <div class="ap-agree">
       <label><input type="checkbox" id="apAgree" required> <span>개인정보 수집·이용에 동의합니다. <b>필수</b></span></label>
-      <p>수집 항목: 연락처, 건물 주소, 위반 부분, 추천 할인 코드 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
+      <p>수집 항목: 연락처, 건물 주소, 위반 부분, 할인 쿠폰 번호 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
     </div>
     <p class="ap-err" id="apErr" role="alert" hidden></p>
     <button type="submit" class="ap-submit">무료 사전검토 신청하기</button>
@@ -1011,7 +1011,7 @@ html{overflow-x:clip}
 <section class="sec" id="faq" style="scroll-margin-top:150px"><div class="wrap" style="max-width:1000px">
   <div class="tit center rv"><span class="en">FAQ</span><h2>자주 묻는 질문</h2></div>
   <div class="acc faq rv"><div class="acc-item"><button class="acc-q"><span class="q">Q</span>건축사 수수료 외에 어떤 비용이 따로 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">양성화를 진행할 때는 ① 건축사 신고대행 수수료 외에도 ② 증축 면적에 대한 건물 취득세, ③ 면허세·등기(법무사) 비용·건축위원회 보완 이행 등 행정 부대비용, ④ 이행강제금·과태료 정산 비용이 건물 상황에 따라 함께 발생할 수 있습니다. 무료 사전검토 때 내 건물 기준으로 예상 항목을 빠짐없이 짚어 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>면적이 늘어나면 법무사 비용도 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">들 수 있습니다. 양성화로 면적이 늘면 건축물대장이 바뀌고, 그에 맞춰 건물 표시변경 등기를 해야 합니다. 이 등기를 법무사에게 맡기면 법무사 수수료와 등록면허세 등 공과금이 건축사 수수료와 별도로 들 수 있습니다. 등기가 필요한지와 비용은 건물 상태와 등기 내용에 따라 건물마다 다릅니다. 현룡은 상담 때 이 항목도 함께 안내해 드립니다. 또 현룡을 통해 양성화 계약을 진행하시면, 계약·양성화 완료 후 선택 특전으로 법무사 1시간 무료 상담(건물 관리 1개월 또는 세무사 1시간 상담 중 택 1)을 고르실 수 있어 등기·권리관계 궁금증을 정리하는 데 도움이 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>건축사 견적 비교는 어떻게 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">주소와 위반 부분 사진을 보내 주시면, 현룡이 같은 자료로 협력 건축사 약 10곳에 견적을 요청합니다. 그중 가장 저렴한 3곳을 골라 포함된 일, 추가 비용이 생길 수 있는 부분, 현룡 의견을 한 장에 정리해 보내 드립니다. 사장님은 비교표를 보고 고르시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>가장 싼 곳이 꼭 좋은 건가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">꼭 그렇지는 않습니다. 처음 견적은 낮아도 측량이나 구조 안전 확인처럼 나중에 비용이 붙는 경우가 있습니다. 그래서 현룡은 가격과 함께 포함된 일과 추가 비용 가능성까지 짚어서 비교해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>6문항 셀프 체크 결과는 믿어도 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">셀프 체크는 상담 전에 상황을 정리해 보는 참고용이며, 법적 효력은 없습니다. 이름이나 연락처는 묻지 않고, 답한 내용은 어디에도 저장되지 않습니다. 최종 가능 여부는 건축물대장 확인, 현장조사, 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>신고했다가 오히려 걸리면 어떡하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">그래서 신고 전에 비공개 무료 사전진단을 먼저 해 드립니다. 구청에 알리기 전에 현룡이 먼저 살펴보고, 되는지 안 되는지와 위험한 부분을 솔직하게 알려 드립니다. 그 결과를 보고 진행 여부를 정하시면 됩니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>그냥 두는 것과 양성화, 뭐가 더 이득인지 알 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 매년 내는 이행강제금과 양성화에 드는 비용을 한 장에 비교해 드립니다. 몇 년이면 본전인지 보이게 정리합니다. 정확한 금액은 건물 상태와 사전검토 결과에 따라 달라집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>서류가 복잡한데 구청에 직접 가야 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">현장 확인, 도면, 건축사 연결, 서류 준비, 접수 진행까지 현룡이 챙깁니다. 진행 상황은 단계마다 카톡으로 알려 드립니다. 건축사 업무는 협력 건축사가 수행합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>우리 건물도 양성화가 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물마다 달라서 지금 바로 답드리기 어렵습니다. 주소를 알려 주시면 건축물대장과 토지이용계획을 확인해 대상이 되는지 먼저 살펴봅니다. 최종 가능 여부는 현장조사와 심의로 정해집니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>무료 사전검토는 정말 무료인가요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네, 주소만 알려 주시면 무료로 사전검토를 해 드립니다. 대장·토지이용계획 확인, 대상 여부, 예상 비용 안내까지가 사전검토입니다. 건축사의 현장조사나 설계도서 작업은 따로 견적을 받습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>현룡이 직접 설계와 신고를 하나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">아닙니다. 현룡은 상담 창구입니다. 현장조사·설계도서·신고 같은 건축사 업무는 협력 건축사가 맡습니다. 현룡은 건축사사무소가 아니며, 건물주님이 어려운 절차를 덜 힘들게 지나도록 돕습니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>비용은 얼마나 드나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">건물 상태, 도면 상태, 위반 면적, 지역에 따라 달라서 일괄 금액을 말씀드리기 어렵습니다. 현룡이 건축사 약 10곳에 견적을 받아 가장 저렴한 3곳을 비교해 드립니다. 이행강제금·과태료 예상액도 함께 설명해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>사전계약 혜택이 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">사전계약 혜택은 상담 때 안내해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>지금 바로 신고할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 「특정건축물 정리에 관한 특별조치법」은 2026년 12월 17일부터 시행되었고, 신고는 2028년 6월 16일까지 받습니다. 신고 전에 무료 사전검토부터 받아 보세요. 세부 기준은 시행령·조례와 관할청 확인이 필요합니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>이행강제금을 이미 냈는데 어떻게 되나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">국토교통부 안내에 따르면 법정 과태료는 이행강제금 5회분에서 이미 낸 이행강제금을 뺀 금액입니다. 실제 금액은 시가표준액, 조례, 감경 여부, 부과·납부 이력에 따라 달라집니다. 부과 내역을 알려 주시면 함께 확인해 드립니다.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>공인중개사인데 제휴할 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">네. 중개사무소 제휴 안내서가 따로 있습니다. 매물 주소만 보내 주시면 무료 사전검토를 해 드리고, 건물주 동의하에 진행 상황도 공유합니다. 위 「중개사 제휴」의 안내서를 내려받아 확인해 주세요.</p></div></div><div class="acc-item"><button class="acc-q"><span class="q">Q</span>다른 건축사사무소에서 더 저렴한 견적을 받았는데 맞출 수 있나요?<span class="pm">+</span></button><div class="acc-a"><p style="padding-left:40px">그 견적서를 현룡으로 보내 주세요. 사진이나 PDF로 문자·카톡에 보내 주시면 됩니다. 협력 건축사와 함께 도면 작성·심의·신고 같은 포함 항목이 같은지 먼저 확인합니다. 그다음 같은 조건 기준으로 최대한 맞춘 견적을 다시 안내해 드립니다. 포함 항목이나 현장 여건이 다르면 최종 금액은 건축사 검토 후 달라질 수 있습니다.</p></div></div></div>
-</div>  <p class="faq-region rv"><b>상담 지역:</b> 서울 노원·도봉, 경기 의정부 및 수도권 북부</p>
+</div>  <p class="faq-region rv"><b>상담 지역:</b> 전국 (서울·경기 및 지방 모두 상담 가능)</p>
 </section>
 
 <section class="sec" style="padding:60px 0 20px"><div class="wrap"><div class="lg-light rv"><p>양성화 후 건물관리도 필요하시면, 현룡이 청소·시설관리를 가볍게 이어서 도와드립니다.</p><a class="btn btn-red" href="../service.html">건물관리 서비스 보기 →</a></div></div></section>
@@ -1176,7 +1176,7 @@ var KAKAO_URL = "";
   var FROM=getFrom();
   window.HR_FROM=FROM;
   function curRef(){ return (typeof window.HR_REF==='string') ? window.HR_REF : ''; }
-  function inflow(){ var r=curRef(); return '[유입: '+FROM+(r?' / 추천코드: '+r:'')+']'; }
+  function inflow(){ var r=curRef(); return '[유입: '+FROM+(r?' / 쿠폰: '+r:'')+']'; }
   function isIOS(){ return /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent); }
   function isMobile(){ return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints>1 && window.innerWidth<=1024); }
   function smsHref(body){ return 'sms:'+SMS_NUM+(body ? (isIOS()?'&':'?')+'body='+encodeURIComponent(body) : ''); }
@@ -1311,8 +1311,8 @@ var KAKAO_URL = "";
       var refEl=document.getElementById('apply-ref');
       var refCode=refEl ? String(refEl.value||'').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'').slice(0,24) : curRef();
       if(refEl) refEl.value=refCode;
-      var lines=[(refCode?'[유입: '+FROM+' / 추천코드: '+refCode+']':inflow()),'[현룡 양성화 무료 사전검토 신청]','연락처: '+phone,'건물 주소: '+addr,'위반 부분: '+(part||'미입력')];
-      if(refCode) lines.push('추천 할인 코드: '+refCode+' (5% 우대 적용 요청)');
+      var lines=[(refCode?'[유입: '+FROM+' / 쿠폰: '+refCode+']':inflow()),'[현룡 양성화 무료 사전검토 신청]','연락처: '+phone,'건물 주소: '+addr,'위반 부분: '+(part||'미입력')];
+      if(refCode) lines.push('할인 쿠폰 번호: '+refCode+' (추가 할인 혜택 요청)');
       var chk=''; try{ chk=sessionStorage.getItem('hr_legal_check')||lastMemo||''; }catch(x){ chk=lastMemo; }
       if(chk){ lines.push(''); lines.push(chk.replace(/^\[유입:[^\]]*\]\n?/,'')); }
       var body=lines.join('\n');
@@ -1341,8 +1341,8 @@ var KAKAO_URL = "";
 
 <script>
 /* =====================================================================
- * 아일육(I6) 회원 추천 할인 코드 (?ref=코드) · 30일 기억 (2026-12-18)
- * - 주소의 ?ref= 값을 읽어 localStorage 에 {code, expiresAt} 로 30일 저장합니다.
+ * 아일육(I6) 회원 할인 쿠폰 번호 (?coupon=코드, 기존 ?ref=코드 도 인식) · 30일 기억 (2026-12-18, 2026-12-19 명칭 변경)
+ * - 주소의 ?coupon= 값(없으면 ?ref= 값)을 읽어 localStorage 에 {code, expiresAt} 로 30일 저장합니다.
  * - 새 ?ref= 로 들어오면 최신 코드로 바꾸고, 기간이 지나면 지웁니다.
  * - 코드가 있으면 안내 배지를 보이고, 신청 칸의 추천 코드 칸에 자동으로 넣습니다.
  * - 기존 ?from= 유입 기록과 #앵커는 그대로 둡니다.
@@ -1363,7 +1363,7 @@ var KAKAO_URL = "";
   function clearRef(){ try{ localStorage.removeItem(RKEY); }catch(e){} }
 
   var q='';
-  try{ q=cleanRef(new URLSearchParams(location.search).get('ref')); }catch(e){}
+  try{ var sp=new URLSearchParams(location.search); q=cleanRef(sp.get('coupon')) || cleanRef(sp.get('ref')); }catch(e){}
   var REF=q;
   if(q) saveRef(q); else REF=loadRef();
   window.HR_REF=REF;
