@@ -9,9 +9,23 @@
  *    예: id: 'hyunryong123'
  * 3) 둘 다 비어 있으면 '카카오톡 상담 연결 준비 중' 안내 창과 문자/전화 상담 대안이 뜹니다.
  * ============================================================================ */
+
+window.HR_NORMALIZE_KAKAO_URL = function (rawUrl, rawChannelId) {
+  var u = String(rawUrl || '').trim();
+  var cid = String(rawChannelId || '').trim().replace(/^@/, '');
+  if (u) {
+    var m = u.match(/^https?:\/\/pf\.kakao\.com\/([^\/\?#]+)\/?$/i);
+    if (m) return 'https://pf.kakao.com/' + m[1] + '/chat';
+    return u;
+  }
+  if (cid) return 'https://pf.kakao.com/' + cid + '/chat';
+  return '';
+};
+
 window.HYUNRYONG_KAKAO = {
-  url: '',          // 오픈채팅 또는 카톡 채널 상담 URL (있으면 바로 열림)
-  id: '',           // 카카오톡 ID (url이 비어 있을 때 ID 복사 안내 모달 표시)
+  url: '',          // 오픈채팅 또는 카톡 채널 URL (pf.kakao.com/_채널ID 입력 시 자동으로 /chat 연결)
+  channelId: '',    // 카카오톡 채널 ID만 입력해도 자동으로 https://pf.kakao.com/<channelId>/chat 연결 (예: '_xxxxx')
+  id: '',           // 카카오톡 ID (url·channelId가 비어 있을 때 ID 복사 안내 모달 표시)
   label: '현룡 카카오톡 상담',
   phone: '1600-3161',
   sms: '01097318000',
@@ -121,7 +135,7 @@ window.HYUNRYONG_KAKAO = {
 
   window.hrOpenKakao = function (memoText) {
     var cfg = window.HYUNRYONG_KAKAO || {};
-    var url = (cfg.url || '').trim();
+    var url = window.HR_NORMALIZE_KAKAO_URL(cfg.url, cfg.channelId);
     var id = (cfg.id || '').trim();
     var memo = (memoText || '').trim();
     var isQuote = memo.indexOf('타사 견적') !== -1;
