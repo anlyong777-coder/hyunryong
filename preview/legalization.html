@@ -537,6 +537,29 @@ html{overflow-x:clip}
 .ap-contact a small{font-size:13px;font-weight:800;opacity:.85}
 .ap-contact a:first-child{background:#9E1B1E;color:#fff}
 .ap-contact a:last-child{background:#2D2D2D;color:#fff}
+/* photo-apply 2026-12-21 */
+.ap-photo-box{border:1.5px dashed #d9c9b2;border-radius:12px;background:#fcfaf6;padding:14px;transition:border-color .15s,background .15s}
+.ap-photo-box.dragover{border-color:#9E1B1E;background:#fdf6f6}
+.ap-photo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ap-photo-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;background:#222;color:#fff;font-size:14px;font-weight:800;cursor:pointer;border:0;font-family:inherit}
+.ap-photo-btn:hover{filter:brightness(1.08)}
+.ap-photo-cnt{font-size:13px;font-weight:800;color:#9E1B1E;background:#fdeeee;border-radius:999px;padding:4px 10px}
+.ap-photo-hint{margin:9px 0 0;font-size:12.5px;color:#666;line-height:1.55;word-break:keep-all}
+.ap-photo-status{margin:8px 0 0;font-size:13px;font-weight:700;color:#7a4f0a;word-break:keep-all}
+.ap-photo-status.is-err{color:#9E1B1E}
+.ap-photo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:12px}
+.ap-photo-item{position:relative;background:#fff;border:1px solid #e7dfd2;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.ap-photo-item img{display:block;width:100%;height:86px;object-fit:cover;background:#f3efe8}
+.ap-photo-meta{padding:6px 7px 7px;font-size:11px;line-height:1.35;color:#444}
+.ap-photo-meta strong{display:block;font-size:11.5px;color:#1b6e35;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-photo-meta span{display:block;color:#888;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-photo-del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:999px;border:0;background:rgba(20,20,20,.78);color:#fff;font-size:15px;line-height:1;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ap-photo-del:hover{background:#9E1B1E}
+.ap-submit:disabled{opacity:.68;cursor:wait}
+.ap-result.is-saved{border-color:#2e7d32}
+.ap-result-badge{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#e8f5e9;color:#1b5e20;font-size:12.5px;font-weight:800}
+@media (max-width:480px){.ap-photo-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ap-photo-btn{width:100%}}
+
 .hz-region{margin:14px 0 0;font-size:14.5px;font-weight:700;color:#444;word-break:keep-all}
 .hz-region b{color:#9E1B1E}
 .faq-region{margin:18px 0 0;text-align:center;font-size:14.5px;font-weight:700;color:#444;word-break:keep-all}
@@ -793,7 +816,7 @@ html{overflow-x:clip}
 </div></section>
 
 <section class="sec hz-apply" id="apply" style="scroll-margin-top:150px"><div class="wrap">
-  <div class="tit center rv"><span class="en">Free Check Request</span><h2>연락처와 주소만 남겨 주세요.<br><em>무료 사전검토</em>를 신청하실 수 있습니다</h2><p>입력하신 내용은 문자 본문으로 정리됩니다. 내용을 확인한 뒤 보내 주시면 현룡이 확인 후 연락드립니다.</p></div>
+  <div class="tit center rv"><span class="en">Free Check Request</span><h2>연락처와 주소만 남겨 주세요.<br><em>무료 사전검토</em>를 신청하실 수 있습니다</h2><p>연락처·주소와 위반 관련 사진(선택)을 남겨 주시면 바로 접수되며, 현룡이 확인 후 연락드립니다.</p></div>
   <div class="hz-ref hz-ref-apply" data-ref-badge hidden><p class="hz-ref-t">할인 쿠폰 번호 <b data-ref-code></b> 적용 중 · 상담 시 쿠폰 번호를 먼저 말씀해 주시면 추가 할인 혜택을 드립니다(타 혜택과 중복 불가) · 전화(<a href="tel:16003161">1600-3161</a>) 상담 시 이 번호를 알려 주세요.</p><button type="button" class="hz-ref-copy" data-ref-copy>번호 복사</button></div>
   <form class="ap-form rv" id="apForm" novalidate>
     <div class="ap-row">
@@ -808,6 +831,19 @@ html{overflow-x:clip}
       <label for="apPart">위반 부분 <span>선택</span></label>
       <input type="text" id="apPart" name="part" placeholder="예: 베란다·옥탑">
     </div>
+    <div class="ap-row ap-photo-row">
+      <label for="apPhotos">위반 관련 사진 첨부 <span>선택 · 최대 5장</span></label>
+      <div class="ap-photo-box" id="apPhotoBox">
+        <div class="ap-photo-top">
+          <button type="button" class="ap-photo-btn" id="apPhotoBtn">사진 선택하기 (최대 5장)</button>
+          <span class="ap-photo-cnt" id="apPhotoCount">0 / 5장</span>
+          <input type="file" id="apPhotos" name="photos" accept="image/*" multiple hidden>
+        </div>
+        <p class="ap-photo-hint">건물 외관·위반 부위·시정명령서 등을 첨부하시면 고화질 사진도 자동으로 가볍게 변환(장당 500KB 이하 · JPG)되어 안전하게 전달됩니다.</p>
+        <p class="ap-photo-status" id="apPhotoStatus" hidden></p>
+        <div class="ap-photo-list" id="apPhotoList" hidden></div>
+      </div>
+    </div>
     <div class="ap-row ap-ref">
       <label for="apply-ref">할인 쿠폰 번호 <span>선택</span></label>
       <input type="text" id="apply-ref" name="ref" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AI6-1234">
@@ -815,14 +851,15 @@ html{overflow-x:clip}
     </div>
     <div class="ap-agree">
       <label><input type="checkbox" id="apAgree" required> <span>개인정보 수집·이용에 동의합니다. <b>필수</b></span></label>
-      <p>수집 항목: 연락처, 건물 주소, 위반 부분, 할인 쿠폰 번호 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
+      <p>수집 항목: 연락처, 건물 주소, 위반 부분, 첨부 사진(선택), 할인 쿠폰 번호 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 파기</p>
     </div>
     <p class="ap-err" id="apErr" role="alert" hidden></p>
     <button type="submit" class="ap-submit">무료 사전검토 신청하기</button>
     <p class="ap-from" id="apFrom"></p>
   </form>
   <div class="ap-result rv" id="apResult" hidden tabindex="-1">
-    <h3>신청 내용이 정리되었습니다</h3>
+    <span class="ap-result-badge" id="apResBadge" hidden>온라인 접수 완료</span>
+    <h3 id="apResTitle">신청 내용이 정리되었습니다</h3>
     <p class="ap-guide-m">문자 창이 열리지 않았다면 아래 내용을 복사해 010-9731-8000으로 보내 주세요.</p>
     <p class="ap-guide-p">아래 내용을 복사해 문자로 보내 주시거나, 전화로 바로 상담해 주세요.</p>
     <pre id="apBody"></pre>
@@ -1280,10 +1317,186 @@ var KAKAO_URL = "";
   var inBox=document.getElementById('hzIn');
   if(inBox && window.MutationObserver){ new MutationObserver(patchResult).observe(inBox,{childList:true,subtree:true}); }
 
-  /* 신청 칸 */
+  /* 신청 칸 (사진 자동 압축 + 구글 시트·드라이브 자동 접수 · 2026-12-21) */
   function initApply(){
     var f=document.getElementById('apForm'); if(!f) return;
+    var APPLY_ENDPOINT='https://script.google.com/macros/s/AKfycbxzx0HNi8Hv-mel7IvNEoEUui1d6JC4fXS_pkpadVCI6klRljO3g-2awXhruzqAhkb1aA/exec';
+    var MAX_PHOTOS=5;
+    var MAX_BYTES=500*1024;
     var fromEl=document.getElementById('apFrom'); if(fromEl) fromEl.textContent='유입 경로: '+FROM;
+
+    var photoInput=document.getElementById('apPhotos');
+    var photoBtn=document.getElementById('apPhotoBtn');
+    var photoBox=document.getElementById('apPhotoBox');
+    var photoCnt=document.getElementById('apPhotoCount');
+    var photoStatus=document.getElementById('apPhotoStatus');
+    var photoList=document.getElementById('apPhotoList');
+    var submitBtn=f.querySelector('.ap-submit');
+    var attached=[];
+    var compressing=0;
+    var photoSeq=0;
+
+    function fmtBytes(b){
+      if(b>=1024*1024) return (b/(1024*1024)).toFixed(1)+'MB';
+      return Math.max(1,Math.round(b/1024))+'KB';
+    }
+    function b64Bytes(dataUrl){
+      var idx=dataUrl.indexOf(',');
+      var b64=idx>=0?dataUrl.slice(idx+1):dataUrl;
+      var pad=(b64.endsWith('==')?2:(b64.endsWith('=')?1:0));
+      return Math.floor(b64.length*3/4)-pad;
+    }
+    function setPhotoStatus(msg, isErr){
+      if(!photoStatus) return;
+      if(!msg){ photoStatus.hidden=true; photoStatus.textContent=''; photoStatus.classList.remove('is-err'); return; }
+      photoStatus.hidden=false;
+      photoStatus.textContent=msg;
+      photoStatus.classList.toggle('is-err', !!isErr);
+    }
+    function renderPhotos(){
+      if(photoCnt) photoCnt.textContent=attached.length+' / '+MAX_PHOTOS+'장';
+      if(photoBtn) photoBtn.textContent=attached.length>=MAX_PHOTOS?'최대 5장 첨부 완료':'사진 선택하기 (최대 '+MAX_PHOTOS+'장)';
+      if(!photoList) return;
+      photoList.innerHTML='';
+      photoList.hidden=attached.length===0;
+      attached.forEach(function(item){
+        var card=document.createElement('div');
+        card.className='ap-photo-item';
+        var img=document.createElement('img');
+        img.src=item.dataUrl;
+        img.alt=item.name||'첨부 사진';
+        var meta=document.createElement('div');
+        meta.className='ap-photo-meta';
+        var sz=document.createElement('strong');
+        sz.textContent=fmtBytes(item.origSize)+' → '+fmtBytes(item.compSize);
+        var dim=document.createElement('span');
+        dim.textContent=item.compW+'×'+item.compH+'px · JPG';
+        meta.appendChild(sz);
+        meta.appendChild(dim);
+        var del=document.createElement('button');
+        del.type='button';
+        del.className='ap-photo-del';
+        del.setAttribute('aria-label','첨부 사진 삭제');
+        del.textContent='×';
+        del.addEventListener('click',function(){
+          attached=attached.filter(function(x){ return x.id!==item.id; });
+          renderPhotos();
+          if(attached.length<MAX_PHOTOS) setPhotoStatus('');
+        });
+        card.appendChild(img);
+        card.appendChild(meta);
+        card.appendChild(del);
+        photoList.appendChild(card);
+      });
+    }
+    function loadImageFromFile(file){
+      return new Promise(function(resolve,reject){
+        var url=URL.createObjectURL(file);
+        var img=new Image();
+        img.onload=function(){ URL.revokeObjectURL(url); resolve(img); };
+        img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error('이미지를 읽을 수 없습니다.')); };
+        img.src=url;
+      });
+    }
+    function compressPhoto(file){
+      return loadImageFromFile(file).then(function(img){
+        var origW=img.naturalWidth||img.width;
+        var origH=img.naturalHeight||img.height;
+        var steps=[
+          {maxDim:1600, quals:[0.82,0.72,0.62,0.52,0.42]},
+          {maxDim:1280, quals:[0.72,0.60,0.48,0.38]},
+          {maxDim:1024, quals:[0.68,0.55,0.44,0.34]},
+          {maxDim:800,  quals:[0.62,0.48,0.36,0.28]}
+        ];
+        var best=null;
+        for(var s=0;s<steps.length;s++){
+          var md=steps[s].maxDim;
+          var scale=Math.min(1, md/Math.max(origW,origH));
+          var w=Math.max(1, Math.round(origW*scale));
+          var h=Math.max(1, Math.round(origH*scale));
+          var cv=document.createElement('canvas');
+          cv.width=w; cv.height=h;
+          var ctx=cv.getContext('2d');
+          ctx.fillStyle='#ffffff';
+          ctx.fillRect(0,0,w,h);
+          ctx.drawImage(img,0,0,w,h);
+          var qs=steps[s].quals;
+          for(var q=0;q<qs.length;q++){
+            var du=cv.toDataURL('image/jpeg', qs[q]);
+            var sz=b64Bytes(du);
+            best={dataUrl:du, base64:du.slice(du.indexOf(',')+1), compSize:sz, compW:w, compH:h, origW:origW, origH:origH};
+            if(sz<=MAX_BYTES){ return best; }
+          }
+        }
+        return best;
+      });
+    }
+    function handleFiles(fileList){
+      var files=Array.prototype.slice.call(fileList||[]);
+      if(!files.length) return;
+      var remain=MAX_PHOTOS-attached.length;
+      if(remain<=0){
+        setPhotoStatus('최대 '+MAX_PHOTOS+'장까지만 첨부할 수 있습니다. 기존 사진을 삭제한 뒤 추가해 주세요.', true);
+        return;
+      }
+      var picked=files.slice(0, remain);
+      var skippedCount=files.length-picked.length;
+      compressing+=picked.length;
+      setPhotoStatus('사진을 자동 압축·변환하는 중입니다…');
+      var tasks=picked.map(function(file){
+        if(!file.type || file.type.indexOf('image/')!==0){
+          compressing=Math.max(0,compressing-1);
+          setPhotoStatus('이미지 파일(JPG·PNG·HEIC 등)만 첨부할 수 있습니다.', true);
+          return Promise.resolve();
+        }
+        return compressPhoto(file).then(function(res){
+          attached.push({
+            id: ++photoSeq,
+            name: file.name || ('photo_'+photoSeq+'.jpg'),
+            origSize: file.size || res.compSize,
+            compSize: res.compSize,
+            origW: res.origW,
+            origH: res.origH,
+            compW: res.compW,
+            compH: res.compH,
+            dataUrl: res.dataUrl,
+            base64: res.base64
+          });
+          renderPhotos();
+        }).catch(function(){
+          setPhotoStatus('일부 사진을 읽지 못했습니다. JPG 또는 PNG 사진으로 다시 시도해 주세요.', true);
+        }).finally(function(){
+          compressing=Math.max(0,compressing-1);
+        });
+      });
+      Promise.all(tasks).then(function(){
+        if(compressing===0){
+          if(skippedCount>0){
+            setPhotoStatus('최대 '+MAX_PHOTOS+'장까지만 첨부되어 나머지 '+skippedCount+'장은 제외되었습니다.', true);
+          }else if(attached.length>0){
+            setPhotoStatus('자동 압축 완료 ('+attached.length+'장 · 장당 500KB 이하 JPG 변환됨)');
+          }
+        }
+      });
+    }
+
+    if(photoBtn && photoInput){
+      photoBtn.addEventListener('click',function(){
+        if(attached.length>=MAX_PHOTOS){
+          setPhotoStatus('최대 '+MAX_PHOTOS+'장까지만 첨부할 수 있습니다.', true);
+          return;
+        }
+        photoInput.value='';
+        photoInput.click();
+      });
+      photoInput.addEventListener('change',function(){ handleFiles(photoInput.files); });
+    }
+    if(photoBox){
+      photoBox.addEventListener('dragover',function(e){ e.preventDefault(); photoBox.classList.add('dragover'); });
+      photoBox.addEventListener('dragleave',function(){ photoBox.classList.remove('dragover'); });
+      photoBox.addEventListener('drop',function(e){ e.preventDefault(); photoBox.classList.remove('dragover'); if(e.dataTransfer&&e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+    }
+
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var phone=(document.getElementById('apPhone').value||'').trim();
@@ -1291,6 +1504,10 @@ var KAKAO_URL = "";
       var part=(document.getElementById('apPart').value||'').trim();
       var agree=document.getElementById('apAgree').checked;
       var err=document.getElementById('apErr');
+      if(compressing>0){
+        err.hidden=false; err.textContent='사진 자동 압축이 진행 중입니다. 잠시 후 다시 눌러 주세요.';
+        return;
+      }
       var miss=[];
       if(!phone) miss.push('연락처');
       if(!addr) miss.push('건물 주소');
@@ -1311,20 +1528,103 @@ var KAKAO_URL = "";
       var refEl=document.getElementById('apply-ref');
       var refCode=refEl ? String(refEl.value||'').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g,'').slice(0,24) : curRef();
       if(refEl) refEl.value=refCode;
+
       var lines=[(refCode?'[유입: '+FROM+' / 쿠폰: '+refCode+']':inflow()),'[현룡 양성화 무료 사전검토 신청]','연락처: '+phone,'건물 주소: '+addr,'위반 부분: '+(part||'미입력')];
+      if(attached.length) lines.push('첨부 사진: '+attached.length+'장 (자동 압축 전송)');
       if(refCode) lines.push('할인 쿠폰 번호: '+refCode+' (추가 할인 혜택 요청)');
       var chk=''; try{ chk=sessionStorage.getItem('hr_legal_check')||lastMemo||''; }catch(x){ chk=lastMemo; }
       if(chk){ lines.push(''); lines.push(chk.replace(/^\[유입:[^\]]*\]\n?/,'')); }
       var body=lines.join('\n');
       var href=smsHref(body);
-      var res=document.getElementById('apResult');
-      document.getElementById('apBody').textContent=body;
-      document.getElementById('apSms').setAttribute('href',href);
-      document.getElementById('apSms2').setAttribute('href',href);
-      res.hidden=false;
-      if(isMobile()){ window.location.href=href; }
-      else{ res.scrollIntoView({behavior:'smooth',block:'center'}); try{ res.focus({preventScroll:true}); }catch(x){} }
+
+      function showFallback(note){
+        var res=document.getElementById('apResult');
+        var badge=document.getElementById('apResBadge');
+        var title=document.getElementById('apResTitle');
+        var gp=res.querySelector('.ap-guide-p');
+        var gm=res.querySelector('.ap-guide-m');
+        res.classList.remove('is-saved');
+        if(badge) badge.hidden=true;
+        if(title) title.textContent='신청 내용이 정리되었습니다';
+        if(gp) gp.textContent=note||'아래 내용을 복사해 문자로 보내 주시거나, 전화로 바로 상담해 주세요.';
+        if(gm) gm.textContent=note||'문자 창이 열리지 않았다면 아래 내용을 복사해 010-9731-8000으로 보내 주세요.';
+        document.getElementById('apBody').textContent=body;
+        document.getElementById('apSms').setAttribute('href',href);
+        document.getElementById('apSms2').setAttribute('href',href);
+        res.hidden=false;
+        if(isMobile()){ window.location.href=href; }
+        else{ res.scrollIntoView({behavior:'smooth',block:'center'}); try{ res.focus({preventScroll:true}); }catch(x){} }
+      }
+
+      if(!APPLY_ENDPOINT){
+        showFallback();
+        return;
+      }
+
+      var origBtnText=submitBtn?submitBtn.textContent:'무료 사전검토 신청하기';
+      if(submitBtn){
+        submitBtn.disabled=true;
+        submitBtn.textContent=attached.length?'사진 압축·전송 중…':'신청 내용 전송 중…';
+      }
+
+      var isTestMode=false;
+      try{ isTestMode=new URLSearchParams(location.search).get('test')==='1'; }catch(x){}
+
+      var payload={
+        phone: phone,
+        address: addr,
+        part: part,
+        coupon: refCode,
+        source: FROM,
+        isTest: isTestMode,
+        photos: attached.map(function(p){ return { name: p.name, mimeType: 'image/jpeg', base64: p.base64 }; })
+      };
+
+      fetch(APPLY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      }).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).then(function(data){
+        if(!data || !data.ok) throw new Error((data&&data.error)||'접수 응답 오류');
+        var res=document.getElementById('apResult');
+        var badge=document.getElementById('apResBadge');
+        var title=document.getElementById('apResTitle');
+        var gp=res.querySelector('.ap-guide-p');
+        var gm=res.querySelector('.ap-guide-m');
+        var sentPhotos=typeof data.savedPhotos==='number'?data.savedPhotos:attached.length;
+        var msg=sentPhotos>0
+          ? '입력하신 신청 내용과 첨부 사진 '+sentPhotos+'장이 현룡에 정상 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.'
+          : '입력하신 무료 사전검토 신청 내용이 현룡에 정상 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';
+        res.classList.add('is-saved');
+        if(badge){ badge.hidden=false; badge.textContent=sentPhotos>0?('온라인 접수 완료 · 사진 '+sentPhotos+'장 전달됨'):'온라인 접수 완료'; }
+        if(title) title.textContent='무료 사전검토 신청이 접수되었습니다';
+        if(gp) gp.textContent=msg;
+        if(gm) gm.textContent=msg;
+        document.getElementById('apBody').textContent=body;
+        document.getElementById('apSms').setAttribute('href',href);
+        document.getElementById('apSms2').setAttribute('href',href);
+        res.hidden=false;
+        res.scrollIntoView({behavior:'smooth',block:'center'});
+        try{ res.focus({preventScroll:true}); }catch(x){}
+        attached=[];
+        renderPhotos();
+        setPhotoStatus('');
+        f.reset();
+        if(refEl && refCode) refEl.value=refCode;
+      }).catch(function(){
+        showFallback('온라인 자동 전송이 일시적으로 지연되었습니다. 아래 내용을 복사해 문자(010-9731-8000)로 보내 주시거나 전화(1600-3161)로 바로 상담해 주세요.');
+      }).finally(function(){
+        if(submitBtn){
+          submitBtn.disabled=false;
+          submitBtn.textContent=origBtnText;
+        }
+      });
     });
+
     document.getElementById('apCopy').addEventListener('click',function(){
       var body=document.getElementById('apBody').textContent;
       var btn=this;
