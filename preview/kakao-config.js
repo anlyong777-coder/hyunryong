@@ -23,10 +23,14 @@ window.HR_NORMALIZE_KAKAO_URL = function (rawUrl, rawChannelId) {
 };
 
 window.HYUNRYONG_KAKAO = {
-  url: '',          // 오픈채팅 또는 카톡 채널 URL (pf.kakao.com/_채널ID 입력 시 자동으로 /chat 연결)
-  channelId: '',    // 카카오톡 채널 ID만 입력해도 자동으로 https://pf.kakao.com/<channelId>/chat 연결 (예: '_xxxxx')
-  id: '',           // 카카오톡 ID (url·channelId가 비어 있을 때 ID 복사 안내 모달 표시)
-  label: '현룡 카카오톡 상담',
+  url: 'https://pf.kakao.com/_uxkNDX/chat',   // 공식 채널 1:1 채팅 바로가기 (2026-12-21 확정)
+  channelId: '_uxkNDX',
+  channelName: '현룡건물종합관리',
+  searchId: '@hrcom777',
+  homeUrl: 'https://pf.kakao.com/_uxkNDX',
+  friendUrl: 'https://pf.kakao.com/_uxkNDX/friend',
+  id: '',
+  label: '현룡건물종합관리 카카오톡 1:1 상담',
   phone: '1600-3161',
   sms: '01097318000',
   smsDisplay: '010-9731-8000'
@@ -146,7 +150,7 @@ window.HYUNRYONG_KAKAO = {
       if (memo) {
         copyText(memo, label + '를 복사했습니다. 카톡 창에 붙여 넣어 보내 주세요!');
       }
-      window.open(url, '_blank', 'noopener');
+      window.open(url, '_blank', 'noopener,noreferrer');
       return;
     }
 

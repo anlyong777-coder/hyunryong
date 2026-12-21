@@ -160,7 +160,7 @@ html,body{overflow-x:clip !important;max-width:100% !important}
 <div class="floating">
   <a class="fl-tel" href="tel:16003161" aria-label="전화상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="tip">전화상담 1600-3161</span></a>
   <a class="fl-sms" href="sms:01097318000" aria-label="문자상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span class="tip">문자상담 010-9731-8000</span></a>
-  <a class="fl-kakao" href="sms:01097318000" data-kakao-btn="1" aria-label="카카오톡 1:1 상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg><span class="tip">카카오톡 1:1 상담</span></a>
+  <a target="_blank" rel="noopener noreferrer" class="fl-kakao" href="https://pf.kakao.com/_uxkNDX/chat" data-kakao-btn="1" aria-label="카카오톡 1:1 상담"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.75l-.96 3.55c-.08.3.26.54.52.36l4.23-2.82c.52.08 1.05.12 1.59.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg><span class="tip">카카오톡 1:1 상담</span></a>
   <a class="fl-blog" href="https://blog.naver.com/drstone0909" target="_blank" rel="noopener" aria-label="블로그">N<span class="tip">네이버 블로그</span></a>
   <button class="fl-top" aria-label="맨 위로">↑</button>
 </div>
@@ -206,6 +206,44 @@ html,body{overflow-x:clip !important;max-width:100% !important}
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applySlots);
   else applySlots();
+})();
+</script>
+
+<script>
+/* kakao-official-1221: 공식 채널 현룡건물종합관리(@hrcom777) · 1:1 채팅 직행 https://pf.kakao.com/_uxkNDX/chat */
+(function(){
+  var CHAT='https://pf.kakao.com/_uxkNDX/chat';
+  function bind(){
+    var sel='[data-kakao-btn],[data-kk-open],[data-kakao-slot],.fl-kakao,.btn-kakao,.btn-kakao-slot,.pm-kk,.vs-kk,#hzKakao';
+    var list=document.querySelectorAll(sel);
+    for(var i=0;i<list.length;i++){
+      var b=list[i];
+      if(b.tagName==='A'){
+        b.setAttribute('href',CHAT);
+        b.setAttribute('target','_blank');
+        b.setAttribute('rel','noopener noreferrer');
+      }
+      b.setAttribute('data-kakao-chat','1');
+      if(b.classList.contains('fl-kakao')){
+        b.setAttribute('aria-label','카카오톡 1:1 상담');
+        var tip=b.querySelector('.tip'); if(tip) tip.textContent='카톡 상담';
+      }
+    }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target && e.target.closest ? e.target.closest('[data-kakao-chat]') : null;
+    if(!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var memo=t.getAttribute('data-kakao-memo')||'';
+    if(t.id==='hzKakao'){ var m=document.getElementById('hzMemo'); if(m) memo=m.textContent||''; }
+    if(memo){ try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(memo); }catch(x){} }
+    window.open(CHAT,'_blank','noopener,noreferrer');
+  },true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ bind(); setTimeout(bind,0); });
+  else { bind(); setTimeout(bind,0); }
+  window.addEventListener('load',bind);
+  var box=document.getElementById('hzIn');
+  if(box && window.MutationObserver) new MutationObserver(bind).observe(box,{childList:true,subtree:true});
 })();
 </script>
 </body>
